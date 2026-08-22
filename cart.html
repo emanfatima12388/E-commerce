@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopora | Shopping Cart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ================= CART PAGE ================= */
+
+        .cart-page {
+            padding: 70px 7%;
+            background: #fafafa;
+            min-height: 650px;
+        }
+
+        .cart-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .cart-heading p {
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .cart-heading h1 {
+            font-size: 45px;
+            margin-top: 8px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* ================= CART ITEMS ================= */
+
+        .cart-items {
+            background: white;
+            border: 1px solid #eee;
+        }
+
+        .cart-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding: 18px 25px;
+            border-bottom: 1px solid #eee;
+            font-size: 11px;
+            font-weight: 600;
+            color: #777;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            align-items: center;
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .item-product {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .item-image {
+            width: 90px;
+            height: 100px;
+            overflow: hidden;
+            background: #eee;
+            flex-shrink: 0;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-info h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .item-info p {
+            color: #888;
+            font-size: 10px;
+        }
+
+        .item-price {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ================= QUANTITY ================= */
+
+        .cart-quantity {
+            display: flex;
+            width: 105px;
+            height: 38px;
+            border: 1px solid #ddd;
+        }
+
+        .cart-quantity button {
+            width: 32px;
+            border: none;
+            background: white;
+            cursor: pointer;
+        }
+
+        .cart-quantity input {
+            width: 40px;
+            border: none;
+            text-align: center;
+            outline: none;
+            font-size: 12px;
+        }
+
+        /* ================= REMOVE ================= */
+
+        .remove-btn {
+            border: none;
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .remove-btn:hover {
+            color: #171717;
+        }
+
+        /* ================= EMPTY CART ================= */
+
+        .empty-cart {
+            display: none;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty-cart p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .continue-btn {
+            display: inline-block;
+            background: #171717;
+            color: white;
+            padding: 13px 25px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ================= SUMMARY ================= */
+
+        .cart-summary {
+            background: white;
+            border: 1px solid #eee;
+            padding: 30px;
+        }
+
+        .cart-summary h2 {
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 12px;
+        }
+
+        .summary-row span:first-child {
+            color: #777;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            height: 50px;
+            background: #171717;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .checkout-btn:hover {
+            opacity: .8;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ================= PROMO ================= */
+
+        .promo {
+            display: flex;
+            margin-top: 20px;
+            gap: 8px;
+        }
+
+        .promo input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            outline: none;
+            font-size: 11px;
+        }
+
+        .promo button {
+            padding: 0 15px;
+            border: none;
+            background: #eee;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1000px) {
+
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width: 650px) {
+
+            .cart-page {
+                padding: 50px 5%;
+            }
+
+            .cart-heading h1 {
+                font-size: 35px;
+            }
+
+            .cart-header {
+                display: none;
+            }
+
+            .cart-item {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .item-product {
+                margin-bottom: 10px;
+            }
+
+            .cart-quantity {
+                margin: 5px 0;
+            }
+
+            .item-price {
+                margin: 5px 0;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo">
+        <i class="fa-solid fa-bag-shopping"></i>
+        Shopora
+    </div>
+
+    <nav class="navbar">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="products.html">
+            Products
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+    </nav>
+
+    <div class="header-icons">
+
+        <div class="search-box">
+
+            <input type="text"
+                   placeholder="Search products...">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+
+        <a href="login.html">
+            <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="cart.html" class="cart-icon">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span id="headerCartCount">
+                3
+            </span>
+
+        </a>
+
+    </div>
+
+    <div class="menu-btn">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+</header>
+
+
+<!-- ================= CART ================= -->
+
+<main class="cart-page">
+
+
+    <div class="cart-heading">
+
+        <p>
+            YOUR SHOPPING BAG
+        </p>
+
+        <h1>
+            Shopping Cart
+        </h1>
+
+    </div>
+
+
+    <div class="cart-layout">
+
+
+        <!-- ================= ITEMS ================= -->
+
+        <div class="cart-items">
+
+
+            <!-- TABLE HEADER -->
+
+            <div class="cart-header">
+
+                <span>
+                    PRODUCT
+                </span>
+
+                <span>
+                    PRICE
+                </span>
+
+                <span>
+                    QUANTITY
+                </span>
+
+                <span>
+                    TOTAL
+                </span>
+
+            </div>
+
+
+            <!-- ITEM 1 -->
+
+            <div class="cart-item"
+                 data-price="79.99">
+
+                <div class="item-product">
+
+                    <div class="item-image">
+
+                        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=300&q=80"
+                             alt="Premium Outfit">
+
+                    </div>
+
+                    <div class="item-info">
+
+                        <h3>
+                            Premium Casual Outfit
+                        </h3>
+
+                        <p>
+                            Size: M | Color: Black
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="item-price">
+                    $79.99
+                </div>
+
+
+                <div class="cart-quantity">
+
+                    <button class="minus">
+                        −
+                    </button>
+
+                    <input type="text"
+                           value="1"
+                           readonly>
+
+                    <button class="plus">
+                        +
+                    </button>
+
+                </div>
+
+
+                <div>
+
+                    <strong class="item-total">
+                        $79.99
+                    </strong>
+
+                    <button class="remove-btn">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ITEM 2 -->
+
+            <div class="cart-item"
+                 data-price="64.99">
+
+                <div class="item-product">
+
+                    <div class="item-image">
+
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80"
+                             alt="Sneakers">
+
+                    </div>
+
+                    <div class="item-info">
+
+                        <h3>
+                            Urban Sport Sneakers
+                        </h3>
+
+                        <p>
+                            Size: 42 | Color: Red
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="item-price">
+                    $64.99
+                </div>
+
+
+                <div class="cart-quantity">
+
+                    <button class="minus">
+                        −
+                    </button>
+
+                    <input type="text"
+                           value="1"
+                           readonly>
+
+                    <button class="plus">
+                        +
+                    </button>
+
+                </div>
+
+
+                <div>
+
+                    <strong class="item-total">
+                        $64.99
+                    </strong>
+
+                    <button class="remove-btn">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ITEM 3 -->
+
+            <div class="cart-item"
+                 data-price="89.99">
+
+                <div class="item-product">
+
+                    <div class="item-image">
+
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=300&q=80"
+                             alt="Leather Bag">
+
+                    </div>
+
+                    <div class="item-info">
+
+                        <h3>
+                            Premium Leather Bag
+                        </h3>
+
+                        <p>
+                            Color: Brown
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="item-price">
+                    $89.99
+                </div>
+
+
+                <div class="cart-quantity">
+
+                    <button class="minus">
+                        −
+                    </button>
+
+                    <input type="text"
+                           value="1"
+                           readonly>
+
+                    <button class="plus">
+                        +
+                    </button>
+
+                </div>
+
+
+                <div>
+
+                    <strong class="item-total">
+                        $89.99
+                    </strong>
+
+                    <button class="remove-btn">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPTY CART -->
+
+            <div class="empty-cart"
+                 id="emptyCart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <h2>
+                    Your Cart Is Empty
+                </h2>
+
+                <p>
+                    Looks like you haven't added anything yet.
+                </p>
+
+                <a href="products.html"
+                   class="continue-btn">
+
+                    Start Shopping
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= SUMMARY ================= -->
+
+        <div class="cart-summary">
+
+            <h2>
+                Order Summary
+            </h2>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="subtotal">
+                    $234.97
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Shipping
+                </span>
+
+                <strong id="shipping">
+                    $10.00
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Discount
+                </span>
+
+                <strong id="discount">
+                    $0.00
+                </strong>
+
+            </div>
+
+
+            <div class="promo">
+
+                <input type="text"
+                       id="promoInput"
+                       placeholder="Promo code">
+
+                <button id="promoBtn">
+                    Apply
+                </button>
+
+            </div>
+
+
+            <div class="summary-total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong id="grandTotal">
+                    $244.97
+                </strong>
+
+            </div>
+
+
+            <button class="checkout-btn"
+                    id="checkoutBtn">
+
+                Proceed To Checkout
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <a href="products.html"
+               class="continue-shopping">
+
+                ← Continue Shopping
+
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-about">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                Shopora
+
+            </div>
+
+            <p>
+                Your destination for modern fashion,
+                lifestyle and premium products.
+            </p>
+
+            <div class="socials">
+
+                <a href="#">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Products
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Customer Care
+            </h3>
+
+            <a href="cart.html">
+                Shopping Cart
+            </a>
+
+            <a href="#">
+                Shipping Info
+            </a>
+
+            <a href="#">
+                Return Policy
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Pakistan
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +92 300 1234567
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                hello@shopora.com
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        <p>
+            © 2026 Shopora. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    const cartItems =
+        document.querySelectorAll(".cart-item");
+
+    const subtotalElement =
+        document.getElementById("subtotal");
+
+    const shippingElement =
+        document.getElementById("shipping");
+
+    const discountElement =
+        document.getElementById("discount");
+
+    const grandTotalElement =
+        document.getElementById("grandTotal");
+
+    const headerCartCount =
+        document.getElementById("headerCartCount");
+
+    const emptyCart =
+        document.getElementById("emptyCart");
+
+
+    let discount = 0;
+
+
+    // ================= UPDATE TOTAL =================
+
+    function updateCart() {
+
+        let subtotal = 0;
+        let totalItems = 0;
+
+        const activeItems =
+            document.querySelectorAll(".cart-item");
+
+
+        activeItems.forEach(item => {
+
+            const price =
+                parseFloat(item.dataset.price);
+
+            const quantity =
+                parseInt(
+                    item.querySelector("input").value
+                );
+
+            const itemTotal =
+                price * quantity;
+
+            item.querySelector(".item-total")
+                .textContent =
+                "$" + itemTotal.toFixed(2);
+
+            subtotal += itemTotal;
+
+            totalItems += quantity;
+
+        });
+
+
+        // Shipping
+
+        let shipping = subtotal > 0 ? 10 : 0;
+
+
+        // Free shipping over $200
+
+        if (subtotal >= 200) {
+            shipping = 0;
+        }
+
+
+        const total =
+            subtotal + shipping - discount;
+
+
+        subtotalElement.textContent =
+            "$" + subtotal.toFixed(2);
+
+        shippingElement.textContent =
+            shipping === 0
+                ? "FREE"
+                : "$" + shipping.toFixed(2);
+
+        discountElement.textContent =
+            "-$" + discount.toFixed(2);
+
+        grandTotalElement.textContent =
+            "$" + Math.max(total, 0).toFixed(2);
+
+        headerCartCount.textContent =
+            totalItems;
+
+
+        // Empty cart
+
+        if (activeItems.length === 0) {
+
+            emptyCart.style.display = "block";
+
+        } else {
+
+            emptyCart.style.display = "none";
+
+        }
+
+    }
+
+
+    // ================= PLUS BUTTON =================
+
+    document.querySelectorAll(".plus")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const input =
+                    button.parentElement
+                    .querySelector("input");
+
+                let quantity =
+                    parseInt(input.value);
+
+                quantity++;
+
+                input.value = quantity;
+
+                updateCart();
+
+            });
+
+        });
+
+
+    // ================= MINUS BUTTON =================
+
+    document.querySelectorAll(".minus")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const input =
+                    button.parentElement
+                    .querySelector("input");
+
+                let quantity =
+                    parseInt(input.value);
+
+                if (quantity > 1) {
+
+                    quantity--;
+
+                    input.value = quantity;
+
+                    updateCart();
+
+                }
+
+            });
+
+        });
+
+
+    // ================= REMOVE =================
+
+    document.querySelectorAll(".remove-btn")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const item =
+                    button.closest(".cart-item");
+
+                item.remove();
+
+                updateCart();
+
+            });
+
+        });
+
+
+    // ================= PROMO =================
+
+    document.getElementById("promoBtn")
+        .addEventListener("click", () => {
+
+            const code =
+                document.getElementById("promoInput")
+                .value
+                .trim()
+                .toUpperCase();
+
+
+            if (code === "SHOP10") {
+
+                discount = 10;
+
+                alert("Promo code applied! 🎉");
+
+                updateCart();
+
+            } else {
+
+                alert(
+                    "Invalid promo code. Try SHOP10"
+                );
+
+            }
+
+        });
+
+
+    // ================= CHECKOUT =================
+
+    document.getElementById("checkoutBtn")
+        .addEventListener("click", () => {
+
+            const total =
+                grandTotalElement.textContent;
+
+            if (total === "$0.00") {
+
+                alert(
+                    "Your cart is empty!"
+                );
+
+                return;
+
+            }
+
+            alert(
+                "Checkout started! Total: " + total
+            );
+
+        });
+
+
+    // Initial calculation
+
+    updateCart();
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shopora | Shopping Cart</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+
+    <style>
+
+        /* ================= CART PAGE ================= */
+
+        .cart-page {
+
+            min-height: calc(100vh - 80px);
+
+            background: #f5f4f0;
+
+            padding: 70px 7%;
+
+        }
+
+
+        .cart-title {
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .cart-title small {
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            font-weight: 700;
+
+        }
+
+
+        .cart-title h1 {
+
+            font-size: 42px;
+
+            margin-top: 8px;
+
+        }
+
+
+        .cart-layout {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 350px;
+
+            gap: 30px;
+
+            align-items: start;
+
+        }
+
+
+        /* ================= CART ITEMS ================= */
+
+        .cart-items {
+
+            background: white;
+
+        }
+
+
+        .cart-header {
+
+            padding: 20px 25px;
+
+            border-bottom: 1px solid #eee;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+        }
+
+
+        .cart-item {
+
+            display: grid;
+
+            grid-template-columns:
+                100px 1fr auto auto auto;
+
+            gap: 20px;
+
+            align-items: center;
+
+            padding: 25px;
+
+            border-bottom: 1px solid #eee;
+
+        }
+
+
+        .cart-product-image {
+
+            width: 100px;
+
+            height: 120px;
+
+            overflow: hidden;
+
+            background: #f5f5f5;
+
+        }
+
+
+        .cart-product-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+
+        .cart-product-info h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .cart-product-info p {
+
+            color: #888;
+
+            font-size: 10px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .product-price {
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* ================= QUANTITY ================= */
+
+        .quantity {
+
+            display: flex;
+
+            align-items: center;
+
+            border: 1px solid #ddd;
+
+            height: 38px;
+
+        }
+
+
+        .quantity button {
+
+            width: 35px;
+
+            height: 100%;
+
+            border: none;
+
+            background: white;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+        }
+
+
+        .quantity span {
+
+            width: 30px;
+
+            text-align: center;
+
+            font-size: 11px;
+
+        }
+
+
+        .item-total {
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            min-width: 65px;
+
+            text-align: right;
+
+        }
+
+
+        .remove-item {
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            color: #888;
+
+            font-size: 13px;
+
+        }
+
+
+        .remove-item:hover {
+
+            color: #171717;
+
+        }
+
+
+        /* ================= EMPTY CART ================= */
+
+        .empty-cart {
+
+            display: none;
+
+            text-align: center;
+
+            padding: 80px 20px;
+
+        }
+
+
+        .empty-cart i {
+
+            font-size: 50px;
+
+            color: #bbb;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .empty-cart h2 {
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .empty-cart p {
+
+            color: #888;
+
+            font-size: 11px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .shop-btn {
+
+            display: inline-block;
+
+            padding: 14px 28px;
+
+            background: #171717;
+
+            color: white;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* ================= SUMMARY ================= */
+
+        .cart-summary {
+
+            background: white;
+
+            padding: 30px;
+
+            position: sticky;
+
+            top: 20px;
+
+        }
+
+
+        .cart-summary h2 {
+
+            font-size: 20px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .summary-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-size: 11px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .summary-row span:last-child {
+
+            font-weight: 600;
+
+        }
+
+
+        .shipping-note {
+
+            color: #777;
+
+            font-size: 9px;
+
+            line-height: 1.6;
+
+            padding: 12px;
+
+            background: #f7f7f7;
+
+            margin: 20px 0;
+
+        }
+
+
+        .summary-total {
+
+            border-top: 1px solid #ddd;
+
+            padding-top: 20px;
+
+            margin-top: 20px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+        }
+
+
+        .checkout-btn {
+
+            width: 100%;
+
+            height: 50px;
+
+            border: none;
+
+            background: #171717;
+
+            color: white;
+
+            margin-top: 25px;
+
+            cursor: pointer;
+
+            font-family: Poppins, sans-serif;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+        }
+
+
+        .checkout-btn:hover {
+
+            opacity: .8;
+
+        }
+
+
+        .continue-shopping {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #555;
+
+            font-size: 10px;
+
+            text-decoration: underline;
+
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1000px) {
+
+            .cart-layout {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .cart-summary {
+
+                position: static;
+
+            }
+
+        }
+
+
+        @media(max-width: 700px) {
+
+            .cart-page {
+
+                padding: 45px 5%;
+
+            }
+
+
+            .cart-title h1 {
+
+                font-size: 32px;
+
+            }
+
+
+            .cart-item {
+
+                grid-template-columns:
+                    80px 1fr auto;
+
+                gap: 15px;
+
+            }
+
+
+            .cart-product-image {
+
+                width: 80px;
+
+                height: 100px;
+
+            }
+
+
+            .quantity {
+
+                grid-column: 2;
+
+                width: fit-content;
+
+            }
+
+
+            .item-total {
+
+                grid-column: 3;
+
+                grid-row: 2;
+
+            }
+
+
+            .remove-item {
+
+                grid-column: 3;
+
+                grid-row: 1;
+
+            }
+
+        }
+
+
+        @media(max-width: 450px) {
+
+            .cart-header {
+
+                padding: 15px;
+
+            }
+
+
+            .cart-item {
+
+                padding: 18px 15px;
+
+            }
+
+
+            .cart-product-info h3 {
+
+                font-size: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-bag-shopping"></i>
+
+        Shopora
+
+    </div>
+
+
+    <nav class="navbar">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="products.html">
+            Products
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+        <a href="settings.html">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="login.html">
+
+            <i class="fa-regular fa-user"></i>
+
+        </a>
+
+
+        <a href="cart.html"
+           class="cart-icon">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span id="cartCount">
+                0
+            </span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ================= CART ================= -->
+
+<main class="cart-page">
+
+
+    <div class="cart-title">
+
+        <small>
+            YOUR SHOPPING BAG
+        </small>
+
+        <h1>
+            Shopping Cart
+        </h1>
+
+    </div>
+
+
+    <div class="cart-layout">
+
+
+        <!-- ================= ITEMS ================= -->
+
+        <section class="cart-items">
+
+
+            <div class="cart-header">
+
+                <span>
+                    YOUR ITEMS
+                </span>
+
+                <span id="itemCount">
+                    0 Items
+                </span>
+
+            </div>
+
+
+            <div id="cartContainer"></div>
+
+
+            <!-- EMPTY CART -->
+
+            <div
+                class="empty-cart"
+                id="emptyCart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <h2>
+                    Your Cart Is Empty
+                </h2>
+
+                <p>
+                    Looks like you haven't added
+                    anything to your cart yet.
+                </p>
+
+                <a href="products.html"
+                   class="shop-btn">
+
+                    START SHOPPING
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================= SUMMARY ================= -->
+
+        <aside class="cart-summary">
+
+
+            <h2>
+                Order Summary
+            </h2>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <span id="subtotal">
+                    Rs. 0
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Shipping
+                </span>
+
+                <span id="shipping">
+                    Rs. 0
+                </span>
+
+            </div>
+
+
+            <div class="shipping-note">
+
+                <i class="fa-solid fa-truck"></i>
+
+                Free shipping on orders over
+                Rs. 10,000.
+
+            </div>
+
+
+            <div class="summary-total">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="total">
+                    Rs. 0
+                </span>
+
+            </div>
+
+
+            <button
+                class="checkout-btn"
+                id="checkoutBtn">
+
+                PROCEED TO CHECKOUT
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <a href="products.html"
+               class="continue-shopping">
+
+                ← Continue Shopping
+
+            </a>
+
+
+        </aside>
+
+
+    </div>
+
+</main>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    /* ================= SAMPLE CART ================= */
+
+    let cart = [
+
+        {
+            id: 1,
+            name: "Classic Black Jacket",
+            category: "Men's Fashion",
+            price: 6500,
+            quantity: 1,
+            image:
+            "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=500&q=80"
+        },
+
+        {
+            id: 2,
+            name: "Minimal White Sneakers",
+            category: "Footwear",
+            price: 4500,
+            quantity: 2,
+            image:
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
+        }
+
+    ];
+
+
+    /* ================= ELEMENTS ================= */
+
+    const cartContainer =
+        document.getElementById("cartContainer");
+
+    const emptyCart =
+        document.getElementById("emptyCart");
+
+    const subtotalElement =
+        document.getElementById("subtotal");
+
+    const shippingElement =
+        document.getElementById("shipping");
+
+    const totalElement =
+        document.getElementById("total");
+
+    const itemCountElement =
+        document.getElementById("itemCount");
+
+    const cartCount =
+        document.getElementById("cartCount");
+
+    const checkoutBtn =
+        document.getElementById("checkoutBtn");
+
+
+    /* ================= RENDER CART ================= */
+
+    function renderCart() {
+
+        cartContainer.innerHTML = "";
+
+
+        if (cart.length === 0) {
+
+            emptyCart.style.display = "block";
+
+            updateSummary();
+
+            return;
+
+        }
+
+
+        emptyCart.style.display = "none";
+
+
+        cart.forEach(item => {
+
+
+            const cartItem =
+                document.createElement("div");
+
+
+            cartItem.className =
+                "cart-item";
+
+
+            cartItem.innerHTML = `
+
+                <div class="cart-product-image">
+
+                    <img
+                        src="${item.image}"
+                        alt="${item.name}"
+                    >
+
+                </div>
+
+
+                <div class="cart-product-info">
+
+                    <h3>
+                        ${item.name}
+                    </h3>
+
+                    <p>
+                        ${item.category}
+                    </p>
+
+                    <div class="product-price">
+                        Rs. ${item.price.toLocaleString()}
+                    </div>
+
+                </div>
+
+
+                <div class="quantity">
+
+                    <button
+                        onclick="changeQuantity(${item.id}, -1)">
+
+                        <i class="fa-solid fa-minus"></i>
+
+                    </button>
+
+
+                    <span>
+                        ${item.quantity}
+                    </span>
+
+
+                    <button
+                        onclick="changeQuantity(${item.id}, 1)">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="item-total">
+
+                    Rs.
+                    ${(item.price * item.quantity)
+                        .toLocaleString()}
+
+                </div>
+
+
+                <button
+                    class="remove-item"
+                    onclick="removeItem(${item.id})"
+                    title="Remove item">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            `;
+
+
+            cartContainer.appendChild(cartItem);
+
+        });
+
+
+        updateSummary();
+
+    }
+
+
+    /* ================= QUANTITY ================= */
+
+    function changeQuantity(id, change) {
+
+        const item =
+            cart.find(product => product.id === id);
+
+
+        if (!item) return;
+
+
+        item.quantity += change;
+
+
+        if (item.quantity <= 0) {
+
+            cart =
+                cart.filter(
+                    product => product.id !== id
+                );
+
+        }
+
+
+        renderCart();
+
+    }
+
+
+    /* ================= REMOVE ================= */
+
+    function removeItem(id) {
+
+        cart =
+            cart.filter(
+                item => item.id !== id
+            );
+
+
+        renderCart();
+
+    }
+
+
+    /* ================= SUMMARY ================= */
+
+    function updateSummary() {
+
+
+        let subtotal = 0;
+
+        let totalItems = 0;
+
+
+        cart.forEach(item => {
+
+            subtotal +=
+                item.price * item.quantity;
+
+            totalItems +=
+                item.quantity;
+
+        });
+
+
+        let shipping = 0;
+
+
+        if (subtotal > 0 && subtotal < 10000) {
+
+            shipping = 300;
+
+        }
+
+
+        const total =
+            subtotal + shipping;
+
+
+        subtotalElement.textContent =
+            "Rs. " + subtotal.toLocaleString();
+
+
+        shippingElement.textContent =
+            shipping === 0 && subtotal > 0
+                ? "FREE"
+                : "Rs. " + shipping.toLocaleString();
+
+
+        totalElement.textContent =
+            "Rs. " + total.toLocaleString();
+
+
+        itemCountElement.textContent =
+            totalItems +
+            (totalItems === 1 ? " Item" : " Items");
+
+
+        cartCount.textContent =
+            totalItems;
+
+    }
+
+
+    /* ================= CHECKOUT ================= */
+
+    checkoutBtn.addEventListener(
+        "click",
+        function() {
+
+
+            if (cart.length === 0) {
+
+                alert(
+                    "Your cart is empty!"
+                );
+
+                return;
+
+            }
+
+
+            alert(
+                "Checkout page coming next! 🛍️"
+            );
+
+        }
+    );
+
+
+    /* ================= START ================= */
+
+    renderCart();
+
+
+</script>
+
+
+</body>
+
+</html>

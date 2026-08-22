@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopora | Products</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .products-page {
+            padding: 70px 7%;
+        }
+
+        .products-top {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .products-top p {
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .products-top h1 {
+            font-size: 45px;
+            margin: 8px 0;
+        }
+
+        .products-top span {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .filter-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #171717;
+            color: white;
+            border-color: #171717;
+        }
+
+        .sort-select {
+            padding: 11px 15px;
+            border: 1px solid #ddd;
+            outline: none;
+            background: white;
+            font-size: 12px;
+        }
+
+        .products-count {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .product-card.hide {
+            display: none;
+        }
+
+        @media(max-width: 600px) {
+            .products-page {
+                padding: 50px 5%;
+            }
+
+            .products-top h1 {
+                font-size: 35px;
+            }
+
+            .filter-area {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .sort-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <i class="fa-solid fa-bag-shopping"></i>
+        Shopora
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+       <h3>
+    <a href="product-details.html">
+        product
+    </a>
+</h3>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-icons">
+
+        <div class="search-box">
+            <input type="text" id="productSearch" placeholder="Search products...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <a href="login.html">
+            <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="cart.html" class="cart-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCount">0</span>
+        </a>
+
+    </div>
+
+    <div class="menu-btn">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+</header>
+
+
+<main class="products-page">
+
+    <div class="products-top">
+        <p>SHOP OUR COLLECTION</p>
+        <h1>All Products</h1>
+        <span>Find something perfect for you.</span>
+    </div>
+
+
+    <div class="filter-area">
+
+        <div class="filters">
+
+            <button class="filter-btn active" data-category="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-category="fashion">
+                Fashion
+            </button>
+
+            <button class="filter-btn" data-category="shoes">
+                Shoes
+            </button>
+
+            <button class="filter-btn" data-category="accessories">
+                Accessories
+            </button>
+
+            <button class="filter-btn" data-category="bags">
+                Bags
+            </button>
+
+        </div>
+
+        <select class="sort-select" id="sortProducts">
+
+            <option value="default">
+                Sort By
+            </option>
+
+            <option value="low">
+                Price: Low to High
+            </option>
+
+            <option value="high">
+                Price: High to Low
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <p class="products-count">
+        Showing <span id="visibleProducts">8</span> products
+    </p>
+
+
+    <div class="product-grid" id="productGrid">
+
+
+        <!-- PRODUCT 1 -->
+
+        <div class="product-card" data-category="fashion" data-price="79">
+
+            <div class="product-image">
+
+                <span class="sale">-20%</span>
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80"
+                     alt="Fashion">
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Fashion</p>
+
+                <h3>Premium Casual Outfit</h3>
+
+                <div class="rating">
+                    ★★★★★ <span>(24)</span>
+                </div>
+
+                <div class="price">
+                    <strong>$79.99</strong>
+                    <del>$99.99</del>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+
+        <div class="product-card" data-category="shoes" data-price="64">
+
+            <div class="product-image">
+
+                <span class="new">NEW</span>
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+                     alt="Shoes">
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Shoes</p>
+
+                <h3>Urban Sport Sneakers</h3>
+
+                <div class="rating">
+                    ★★★★☆ <span>(18)</span>
+                </div>
+
+                <div class="price">
+                    <strong>$64.99</strong>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+
+        <div class="product-card" data-category="accessories" data-price="129">
+
+            <div class="product-image">
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+                     alt="Watch">
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Accessories</p>
+
+                <h3>Classic Luxury Watch</h3>
+
+                <div class="rating">
+                    ★★★★★ <span>(41)</span>
+                </div>
+
+                <div class="price">
+                    <strong>$129.99</strong>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+
+        <div class="product-card" data-category="bags" data-price="89">
+
+            <div class="product-image">
+
+                <span class="sale">-15%</span>
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80"
+                     alt="Bag">
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Bags</p>
+
+                <h3>Premium Leather Bag</h3>
+
+                <div class="rating">
+                    ★★★★★ <span>(32)</span>
+                </div>
+
+                <div class="price">
+                    <strong>$89.99</strong>
+                    <del>$105.99</del>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 5 -->
+
+        <div class="product-card" data-category="fashion" data-price="55">
+
+            <div class="product-image">
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=80"
+                     alt="Dress">
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Fashion</p>
+
+                <h3>Elegant Summer Dress</h3>
+
+                <div class="rating">
+                    ★★★★★ <span>(27)</span>
+                </div>
+
+                <div class="price">
+                    <strong>$55.99</strong>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 6 -->
+
+        <div class="product-card" data-category="shoes" data-price="94">
+
+            <div class="product-image">
+
+                <span class="new">NEW</span>
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80"
+                     alt="Sneakers">
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Shoes</p>
+
+                <h3>Classic White Sneakers</h3>
+
+                <div class="rating">
+                    ★★★★☆ <span>(19)</span>
+                </div>
+
+                <div class="price">
+                    <strong>$94.99</strong>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 7 -->
+
+        <div class="product-card" data-category="accessories" data-price="39">
+
+            <div class="product-image">
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=600&q=80"
+                     alt="Perfume">
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Accessories</p>
+
+                <h3>Luxury Fragrance</h3>
+
+                <div class="rating">
+                    ★★★★★ <span>(35)</span>
+                </div>
+
+                <div class="price">
+                    <strong>$39.99</strong>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 8 -->
+
+        <div class="product-card" data-category="bags" data-price="74">
+
+            <div class="product-image">
+
+                <button class="wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80"
+                     alt="Backpack">
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">Bags</p>
+
+                <h3>Minimal Travel Backpack</h3>
+
+                <div class="rating">
+                    ★★★★☆ <span>(21)</span>
+                </div>
+
+                <div class="price">
+                    <strong>$74.99</strong>
+                </div>
+
+                <button class="add-cart">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-about">
+
+            <div class="logo">
+                <i class="fa-solid fa-bag-shopping"></i>
+                Shopora
+            </div>
+
+            <p>
+                Your destination for modern fashion,
+                lifestyle and premium products.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Customer Care</h3>
+
+            <a href="#">My Account</a>
+            <a href="cart.html">Shopping Cart</a>
+            <a href="#">Shipping Info</a>
+            <a href="#">Return Policy</a>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Contact</h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Pakistan
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +92 300 1234567
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        <p>© 2026 Shopora. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+
+<script>
+    // ================= FILTER =================
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const products = document.querySelectorAll(".product-card");
+    const visibleProducts = document.getElementById("visibleProducts");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            const category = button.dataset.category;
+
+            let count = 0;
+
+            products.forEach(product => {
+
+                if (
+                    category === "all" ||
+                    product.dataset.category === category
+                ) {
+                    product.classList.remove("hide");
+                    count++;
+                } else {
+                    product.classList.add("hide");
+                }
+
+            });
+
+            visibleProducts.textContent = count;
+
+        });
+
+    });
+
+
+    // ================= SEARCH =================
+
+    const search = document.getElementById("productSearch");
+
+    search.addEventListener("input", () => {
+
+        const value = search.value.toLowerCase();
+
+        let count = 0;
+
+        products.forEach(product => {
+
+            const name =
+                product.querySelector("h3").textContent.toLowerCase();
+
+            if (name.includes(value)) {
+                product.classList.remove("hide");
+                count++;
+            } else {
+                product.classList.add("hide");
+            }
+
+        });
+
+        visibleProducts.textContent = count;
+
+    });
+
+
+    // ================= SORT =================
+
+    const sortProducts =
+        document.getElementById("sortProducts");
+
+    const productGrid =
+        document.getElementById("productGrid");
+
+    sortProducts.addEventListener("change", () => {
+
+        const cards = [...products];
+
+        if (sortProducts.value === "low") {
+
+            cards.sort((a, b) =>
+                Number(a.dataset.price) -
+                Number(b.dataset.price)
+            );
+
+        }
+
+        if (sortProducts.value === "high") {
+
+            cards.sort((a, b) =>
+                Number(b.dataset.price) -
+                Number(a.dataset.price)
+            );
+
+        }
+
+        cards.forEach(card => {
+            productGrid.appendChild(card);
+        });
+
+    });
+
+
+    // ================= CART =================
+
+    let cartCount = 0;
+
+    const cartNumber =
+        document.getElementById("cartCount");
+
+    const cartButtons =
+        document.querySelectorAll(".add-cart");
+
+    cartButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            cartCount++;
+
+            cartNumber.textContent = cartCount;
+
+            button.innerHTML =
+                '<i class="fa-solid fa-check"></i> Added';
+
+            button.style.background = "#171717";
+            button.style.color = "white";
+
+            setTimeout(() => {
+
+                button.innerHTML =
+                    '<i class="fa-solid fa-cart-plus"></i> Add to Cart';
+
+                button.style.background = "transparent";
+                button.style.color = "#171717";
+
+            }, 1200);
+
+        });
+
+    });
+
+
+    // ================= WISHLIST =================
+
+    document.querySelectorAll(".wishlist").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const icon = button.querySelector("i");
+
+            icon.classList.toggle("fa-regular");
+            icon.classList.toggle("fa-solid");
+
+        });
+
+    });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shopora | Products</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+
+    <style>
+
+        .products-page {
+            background: #f5f4f0;
+            min-height: 100vh;
+            padding: 70px 7%;
+        }
+
+        .products-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .products-heading small {
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .products-heading h1 {
+            font-size: 45px;
+            margin: 10px 0;
+        }
+
+        .products-heading p {
+            color: #888;
+            font-size: 11px;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .category-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-family: Poppins, sans-serif;
+            font-size: 10px;
+            transition: .3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #171717;
+            color: white;
+            border-color: #171717;
+        }
+
+        .sort-select {
+            height: 40px;
+            border: 1px solid #ddd;
+            background: white;
+            padding: 0 15px;
+            outline: none;
+            font-family: Poppins, sans-serif;
+            font-size: 10px;
+        }
+
+        /* PRODUCT GRID */
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            position: relative;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.08);
+        }
+
+        .product-image {
+            height: 330px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.06);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #171717;
+            color: white;
+            padding: 7px 10px;
+            font-size: 8px;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: #999;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-info h3 {
+            font-size: 14px;
+            margin: 7px 0;
+        }
+
+        .stars {
+            font-size: 9px;
+            margin-bottom: 10px;
+        }
+
+        .stars i {
+            color: #111;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-price {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .add-cart {
+            border: none;
+            background: #171717;
+            color: white;
+            padding: 10px 13px;
+            cursor: pointer;
+            font-family: Poppins, sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .add-cart:hover {
+            opacity: .75;
+        }
+
+        .add-cart.added {
+            background: #555;
+        }
+
+        /* NO PRODUCTS */
+
+        .no-products {
+            display: none;
+            text-align: center;
+            padding: 70px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .no-products i {
+            font-size: 40px;
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+
+        .no-products h2 {
+            font-size: 22px;
+        }
+
+        .no-products p {
+            color: #888;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1100px) {
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+        @media(max-width: 800px) {
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-image {
+                height: 280px;
+            }
+
+        }
+
+        @media(max-width: 550px) {
+
+            .products-page {
+                padding: 45px 5%;
+            }
+
+            .products-heading h1 {
+                font-size: 34px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 360px;
+            }
+
+            .filters {
+                align-items: stretch;
+            }
+
+            .sort-select {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-bag-shopping"></i>
+
+        Shopora
+
+    </div>
+
+
+    <nav class="navbar">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="products.html">
+            Products
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+        <a href="settings.html">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="login.html">
+
+            <i class="fa-regular fa-user"></i>
+
+        </a>
+
+
+        <a href="cart.html"
+           class="cart-icon">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span id="cartCount">
+                0
+            </span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- PRODUCTS -->
+
+<main class="products-page">
+
+
+    <div class="products-heading">
+
+        <small>
+            SHOP SHOPORA
+        </small>
+
+        <h1>
+            Our Products
+        </h1>
+
+        <p>
+            Discover products made for your everyday lifestyle.
+        </p>
+
+    </div>
+
+
+    <!-- FILTERS -->
+
+    <div class="filters">
+
+
+        <div class="category-buttons">
+
+            <button
+                class="category-btn active"
+                data-category="All">
+
+                All
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Fashion">
+
+                Fashion
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Footwear">
+
+                Footwear
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-category="Accessories">
+
+                Accessories
+
+            </button>
+
+        </div>
+
+
+        <select
+            class="sort-select"
+            id="sortProducts">
+
+            <option value="default">
+                Sort By
+            </option>
+
+            <option value="low">
+                Price: Low to High
+            </option>
+
+            <option value="high">
+                Price: High to Low
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- GRID -->
+
+    <div
+        class="products-grid"
+        id="productsGrid">
+
+
+        <!-- PRODUCT 1 -->
+
+        <div
+            class="product-card"
+            data-category="Fashion"
+            data-price="6500">
+
+            <div class="product-image">
+
+                <span class="product-badge">
+                    NEW
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"
+                    alt="Classic Black Jacket">
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    Fashion
+                </span>
+
+                <h3>
+                    Classic Black Jacket
+                </h3>
+
+
+                <div class="stars">
+
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+
+                </div>
+
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        Rs. 6,500
+                    </span>
+
+
+                    <button
+                        class="add-cart"
+                        data-id="1"
+                        data-name="Classic Black Jacket"
+                        data-category="Fashion"
+                        data-price="6500"
+                        data-image="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80">
+
+                        <i class="fa-solid fa-cart-plus"></i>
+
+                        Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+
+        <div
+            class="product-card"
+            data-category="Footwear"
+            data-price="4500">
+
+            <div class="product-image">
+
+                <span class="product-badge">
+                    SALE
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+                    alt="White Sneakers">
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    Footwear
+                </span>
+
+                <h3>
+                    Minimal White Sneakers
+                </h3>
+
+
+                <div class="stars">
+
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+
+                </div>
+
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        Rs. 4,500
+                    </span>
+
+
+                    <button
+                        class="add-cart"
+                        data-id="2"
+                        data-name="Minimal White Sneakers"
+                        data-category="Footwear"
+                        data-price="4500"
+                        data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80">
+
+                        <i class="fa-solid fa-cart-plus"></i>
+
+                        Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+
+        <div
+            class="product-card"
+            data-category="Accessories"
+            data-price="2800">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=80"
+                    alt="Classic Watch">
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    Accessories
+                </span>
+
+                <h3>
+                    Classic Minimal Watch
+                </h3>
+
+
+                <div class="stars">
+
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+
+                </div>
+
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        Rs. 2,800
+                    </span>
+
+
+                    <button
+                        class="add-cart"
+                        data-id="3"
+                        data-name="Classic Minimal Watch"
+                        data-category="Accessories"
+                        data-price="2800"
+                        data-image="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=80">
+
+                        <i class="fa-solid fa-cart-plus"></i>
+
+                        Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+
+        <div
+            class="product-card"
+            data-category="Fashion"
+            data-price="5200">
+
+            <div class="product-image">
+
+                <span class="product-badge">
+                    NEW
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=700&q=80"
+                    alt="Elegant Dress">
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    Fashion
+                </span>
+
+                <h3>
+                    Elegant Everyday Dress
+                </h3>
+
+
+                <div class="stars">
+
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+
+                </div>
+
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        Rs. 5,200
+                    </span>
+
+
+                    <button
+                        class="add-cart"
+                        data-id="4"
+                        data-name="Elegant Everyday Dress"
+                        data-category="Fashion"
+                        data-price="5200"
+                        data-image="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=700&q=80">
+
+                        <i class="fa-solid fa-cart-plus"></i>
+
+                        Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 5 -->
+
+        <div
+            class="product-card"
+            data-category="Accessories"
+            data-price="2200">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80"
+                    alt="Travel Backpack">
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    Accessories
+                </span>
+
+                <h3>
+                    Everyday Travel Backpack
+                </h3>
+
+
+                <div class="stars">
+
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+
+                </div>
+
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        Rs. 2,200
+                    </span>
+
+
+                    <button
+                        class="add-cart"
+                        data-id="5"
+                        data-name="Everyday Travel Backpack"
+                        data-category="Accessories"
+                        data-price="2200"
+                        data-image="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80">
+
+                        <i class="fa-solid fa-cart-plus"></i>
+
+                        Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 6 -->
+
+        <div
+            class="product-card"
+            data-category="Footwear"
+            data-price="3900">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80"
+                    alt="Leather Shoes">
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    Footwear
+                </span>
+
+                <h3>
+                    Premium Leather Shoes
+                </h3>
+
+
+                <div class="stars">
+
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+
+                </div>
+
+
+                <div class="product-bottom">
+
+                    <span class="product-price">
+                        Rs. 3,900
+                    </span>
+
+
+                    <button
+                        class="add-cart"
+                        data-id="6"
+                        data-name="Premium Leather Shoes"
+                        data-category="Footwear"
+                        data-price="3900"
+                        data-image="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80">
+
+                        <i class="fa-solid fa-cart-plus"></i>
+
+                        Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="no-products" id="noProducts">
+
+            <i class="fa-solid fa-box-open"></i>
+
+            <h2>
+                No Products Found
+            </h2>
+
+            <p>
+                Try another category.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+<script>
+
+    /* ================= CART STORAGE ================= */
+
+    let cart =
+        JSON.parse(
+            localStorage.getItem("shoporaCart")
+        ) || [];
+
+
+    /* ================= CART COUNT ================= */
+
+    function updateCartCount() {
+
+        const count =
+            cart.reduce(
+                (total, item) =>
+                total + item.quantity,
+                0
+            );
+
+
+        const cartCount =
+            document.getElementById("cartCount");
+
+
+        if (cartCount) {
+
+            cartCount.textContent = count;
+
+        }
+
+    }
+
+
+    /* ================= ADD TO CART ================= */
+
+    const addButtons =
+        document.querySelectorAll(".add-cart");
+
+
+    addButtons.forEach(button => {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+
+                const id =
+                    Number(this.dataset.id);
+
+                const name =
+                    this.dataset.name;
+
+                const category =
+                    this.dataset.category;
+
+                const price =
+                    Number(this.dataset.price);
+
+                const image =
+                    this.dataset.image;
+
+
+                const existingItem =
+                    cart.find(
+                        item => item.id === id
+                    );
+
+
+                if (existingItem) {
+
+                    existingItem.quantity++;
+
+                } else {
+
+                    cart.push({
+
+                        id: id,
+
+                        name: name,
+
+                        category: category,
+
+                        price: price,
+
+                        quantity: 1,
+
+                        image: image
+
+                    });
+
+                }
+
+
+                localStorage.setItem(
+                    "shoporaCart",
+                    JSON.stringify(cart)
+                );
+
+
+                this.innerHTML =
+                    '<i class="fa-solid fa-check"></i> Added';
+
+
+                this.classList.add("added");
+
+
+                setTimeout(() => {
+
+                    this.innerHTML =
+                        '<i class="fa-solid fa-cart-plus"></i> Add';
+
+                    this.classList.remove("added");
+
+                }, 1200);
+
+
+                updateCartCount();
+
+            }
+        );
+
+    });
+
+
+    /* ================= CATEGORY FILTER ================= */
+
+    const categoryButtons =
+        document.querySelectorAll(".category-btn");
+
+    const productCards =
+        document.querySelectorAll(".product-card");
+
+    const noProducts =
+        document.getElementById("noProducts");
+
+
+    categoryButtons.forEach(button => {
+
+        button.addEventListener(
+            "click",
+            function() {
+
+
+                categoryButtons.forEach(btn => {
+
+                    btn.classList.remove("active");
+
+                });
+
+
+                this.classList.add("active");
+
+
+                const category =
+                    this.dataset.category;
+
+
+                let visibleProducts = 0;
+
+
+                productCards.forEach(card => {
+
+                    if (
+                        category === "All" ||
+                        card.dataset.category === category
+                    ) {
+
+                        card.style.display = "";
+
+                        visibleProducts++;
+
+                    } else {
+
+                        card.style.display = "none";
+
+                    }
+
+                });
+
+
+                noProducts.style.display =
+                    visibleProducts === 0
+                        ? "block"
+                        : "none";
+
+            }
+        );
+
+    });
+
+
+    /* ================= SORT ================= */
+
+    const sortProducts =
+        document.getElementById("sortProducts");
+
+
+    sortProducts.addEventListener(
+        "change",
+        function() {
+
+
+            const grid =
+                document.getElementById("productsGrid");
+
+
+            const cards =
+                Array.from(
+                    document.querySelectorAll(".product-card")
+                );
+
+
+            if (this.value === "low") {
+
+                cards.sort(
+                    (a, b) =>
+                    Number(a.dataset.price) -
+                    Number(b.dataset.price)
+                );
+
+            }
+
+
+            if (this.value === "high") {
+
+                cards.sort(
+                    (a, b) =>
+                    Number(b.dataset.price) -
+                    Number(a.dataset.price)
+                );
+
+            }
+
+
+            if (this.value === "default") {
+
+                cards.sort(
+                    (a, b) =>
+                    Number(a.querySelector(".add-cart").dataset.id) -
+                    Number(b.querySelector(".add-cart").dataset.id)
+                );
+
+            }
+
+
+            cards.forEach(card => {
+
+                grid.insertBefore(
+                    card,
+                    noProducts
+                );
+
+            });
+
+        }
+    );
+
+
+    /* ================= INITIALIZE ================= */
+
+    updateCartCount();
+
+</script>
+
+
+</body>
+
+</html>

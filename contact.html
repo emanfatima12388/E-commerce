@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shopora | Contact Us</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+
+    <style>
+
+        /* ================= CONTACT HERO ================= */
+
+        .contact-hero {
+
+            min-height: 420px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            color: white;
+
+            padding: 40px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.45),
+                    rgba(0,0,0,.45)
+                ),
+                url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+
+        }
+
+
+        .contact-hero p {
+
+            font-size: 11px;
+
+            letter-spacing: 4px;
+
+            font-weight: 600;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .contact-hero h1 {
+
+            font-size: 58px;
+
+            line-height: 1.1;
+
+        }
+
+
+        /* ================= CONTACT INFO ================= */
+
+        .contact-info {
+
+            padding: 80px 7%;
+
+            background: white;
+
+        }
+
+
+        .contact-cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 25px;
+
+        }
+
+
+        .contact-card {
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            background: #f7f7f7;
+
+            transition: .3s;
+
+        }
+
+
+        .contact-card:hover {
+
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,.08);
+
+        }
+
+
+        .contact-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: 0 auto 18px;
+
+            background: #171717;
+
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 19px;
+
+        }
+
+
+        .contact-card h3 {
+
+            font-size: 16px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .contact-card p {
+
+            color: #777;
+
+            font-size: 11px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* ================= CONTACT FORM ================= */
+
+        .contact-main {
+
+            padding: 90px 7%;
+
+            background: #f5f4f0;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 70px;
+
+            align-items: start;
+
+        }
+
+
+        .contact-text small {
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            font-weight: 700;
+
+        }
+
+
+        .contact-text h2 {
+
+            font-size: 42px;
+
+            line-height: 1.2;
+
+            margin: 15px 0 20px;
+
+        }
+
+
+        .contact-text > p {
+
+            color: #777;
+
+            font-size: 13px;
+
+            line-height: 1.9;
+
+            max-width: 500px;
+
+        }
+
+
+        .contact-points {
+
+            margin-top: 35px;
+
+        }
+
+
+        .contact-point {
+
+            display: flex;
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .contact-point i {
+
+            width: 35px;
+
+            height: 35px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #171717;
+
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 12px;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .contact-point h4 {
+
+            font-size: 12px;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .contact-point p {
+
+            color: #888;
+
+            font-size: 10px;
+
+        }
+
+
+        /* FORM */
+
+        .contact-form {
+
+            background: white;
+
+            padding: 40px;
+
+            box-shadow:
+                0 15px 45px rgba(0,0,0,.06);
+
+        }
+
+
+        .contact-form h3 {
+
+            font-size: 23px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 15px;
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .form-group.full {
+
+            grid-column: 1 / -1;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+
+            width: 100%;
+
+            border: 1px solid #ddd;
+
+            outline: none;
+
+            padding: 13px;
+
+            font-family: Poppins, sans-serif;
+
+            font-size: 11px;
+
+            transition: .3s;
+
+        }
+
+
+        .form-group input,
+        .form-group select {
+
+            height: 46px;
+
+        }
+
+
+        .form-group textarea {
+
+            height: 130px;
+
+            resize: vertical;
+
+        }
+
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+
+            border-color: #171717;
+
+        }
+
+
+        .send-btn {
+
+            width: 100%;
+
+            height: 50px;
+
+            border: none;
+
+            background: #171717;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            transition: .3s;
+
+        }
+
+
+        .send-btn:hover {
+
+            opacity: .8;
+
+        }
+
+
+        /* ================= FAQ ================= */
+
+        .faq {
+
+            padding: 90px 7%;
+
+            background: white;
+
+        }
+
+
+        .section-heading {
+
+            text-align: center;
+
+            margin-bottom: 45px;
+
+        }
+
+
+        .section-heading small {
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            font-weight: 700;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-size: 38px;
+
+            margin-top: 10px;
+
+        }
+
+
+        .faq-container {
+
+            max-width: 850px;
+
+            margin: auto;
+
+        }
+
+
+        .faq-item {
+
+            border-bottom: 1px solid #ddd;
+
+        }
+
+
+        .faq-question {
+
+            width: 100%;
+
+            padding: 22px 5px;
+
+            background: transparent;
+
+            border: none;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            font-family: Poppins, sans-serif;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        .faq-question i {
+
+            transition: .3s;
+
+        }
+
+
+        .faq-answer {
+
+            max-height: 0;
+
+            overflow: hidden;
+
+            transition: .4s;
+
+        }
+
+
+        .faq-answer p {
+
+            color: #777;
+
+            font-size: 11px;
+
+            line-height: 1.9;
+
+            padding: 0 5px 20px;
+
+        }
+
+
+        .faq-item.active
+        .faq-answer {
+
+            max-height: 150px;
+
+        }
+
+
+        .faq-item.active
+        .faq-question i {
+
+            transform: rotate(45deg);
+
+        }
+
+
+        /* ================= MAP ================= */
+
+        .map-section {
+
+            height: 350px;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.15),
+                    rgba(0,0,0,.15)
+                ),
+                url("https://images.unsplash.com/photo-1524666041070-9a876749f3f4?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .map-card {
+
+            background: white;
+
+            padding: 30px 40px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,.15);
+
+        }
+
+
+        .map-card i {
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .map-card h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .map-card p {
+
+            color: #777;
+
+            font-size: 10px;
+
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            .contact-cards {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .contact-main {
+
+                grid-template-columns:
+                    1fr;
+
+                gap: 45px;
+
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .contact-hero {
+
+                min-height: 350px;
+
+            }
+
+
+            .contact-hero h1 {
+
+                font-size: 40px;
+
+            }
+
+
+            .contact-info,
+            .contact-main,
+            .faq {
+
+                padding-left: 5%;
+
+                padding-right: 5%;
+
+            }
+
+
+            .contact-text h2 {
+
+                font-size: 32px;
+
+            }
+
+
+            .contact-form {
+
+                padding: 25px 20px;
+
+            }
+
+
+            .form-row {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .form-group.full {
+
+                grid-column: auto;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-bag-shopping"></i>
+
+        Shopora
+
+    </div>
+
+
+    <nav class="navbar">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="products.html">
+            Products
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                placeholder="Search products..."
+            >
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+
+
+        <a href="login.html">
+
+            <i class="fa-regular fa-user"></i>
+
+        </a>
+
+
+        <a href="cart.html"
+           class="cart-icon">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span>
+                0
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <div class="menu-btn">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="contact-hero">
+
+    <div>
+
+        <p>
+            WE'D LOVE TO HEAR FROM YOU
+        </p>
+
+        <h1>
+            Get In Touch.
+        </h1>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT CARDS ================= -->
+
+<section class="contact-info">
+
+    <div class="contact-cards">
+
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+            </div>
+
+            <h3>
+                Visit Us
+            </h3>
+
+            <p>
+
+                Main Shopping Street<br>
+                Lahore, Pakistan
+
+            </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </div>
+
+            <h3>
+                Email Us
+            </h3>
+
+            <p>
+
+                hello@shopora.com<br>
+                support@shopora.com
+
+            </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+
+                <i class="fa-solid fa-phone"></i>
+
+            </div>
+
+            <h3>
+                Call Us
+            </h3>
+
+            <p>
+
+                +92 300 1234567<br>
+                Mon - Sat, 9AM - 7PM
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT MAIN ================= -->
+
+<section class="contact-main">
+
+
+    <div class="contact-text">
+
+        <small>
+            CONTACT SHOPORA
+        </small>
+
+        <h2>
+            Let's Start<br>
+            A Conversation.
+        </h2>
+
+        <p>
+
+            Have a question about an order, product,
+            delivery or anything else? Send us a message
+            and our team will get back to you as soon
+            as possible.
+
+        </p>
+
+
+        <div class="contact-points">
+
+
+            <div class="contact-point">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <div>
+
+                    <h4>
+                        Working Hours
+                    </h4>
+
+                    <p>
+                        Monday - Saturday, 9:00 AM - 7:00 PM
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-point">
+
+                <i class="fa-solid fa-headset"></i>
+
+                <div>
+
+                    <h4>
+                        Customer Support
+                    </h4>
+
+                    <p>
+                        Our support team is ready to help you.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-point">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+
+                    <h4>
+                        Secure & Private
+                    </h4>
+
+                    <p>
+                        Your information is always kept safe.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FORM ================= -->
+
+    <form class="contact-form"
+          id="contactForm">
+
+        <h3>
+            Send Us A Message
+        </h3>
+
+
+        <div class="form-row">
+
+
+            <div class="form-group">
+
+                <label>
+                    FIRST NAME
+                </label>
+
+                <input
+                    type="text"
+                    id="firstName"
+                    placeholder="Your first name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    LAST NAME
+                </label>
+
+                <input
+                    type="text"
+                    id="lastName"
+                    placeholder="Your last name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    EMAIL
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Your email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    PHONE
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="+92 300 1234567"
+                >
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    SUBJECT
+                </label>
+
+                <select id="subject">
+
+                    <option value="">
+                        Select a subject
+                    </option>
+
+                    <option>
+                        Order Question
+                    </option>
+
+                    <option>
+                        Product Question
+                    </option>
+
+                    <option>
+                        Shipping
+                    </option>
+
+                    <option>
+                        Returns
+                    </option>
+
+                    <option>
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    MESSAGE
+                </label>
+
+                <textarea
+                    id="message"
+                    placeholder="Write your message here..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="send-btn">
+
+            Send Message
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- ================= FAQ ================= -->
+
+<section class="faq">
+
+
+    <div class="section-heading">
+
+        <small>
+            NEED SOME HELP?
+        </small>
+
+        <h2>
+            Frequently Asked Questions
+        </h2>
+
+    </div>
+
+
+    <div class="faq-container">
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+
+                How long does delivery take?
+
+                <i class="fa-solid fa-plus"></i>
+
+            </button>
+
+            <div class="faq-answer">
+
+                <p>
+
+                    Standard delivery usually takes
+                    3–5 business days. Delivery times
+                    may vary depending on your location.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+
+                Can I return my order?
+
+                <i class="fa-solid fa-plus"></i>
+
+            </button>
+
+            <div class="faq-answer">
+
+                <p>
+
+                    Yes. We offer a simple 30-day return
+                    policy for eligible products.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+
+                How can I track my order?
+
+                <i class="fa-solid fa-plus"></i>
+
+            </button>
+
+            <div class="faq-answer">
+
+                <p>
+
+                    Once your order has shipped, you will
+                    receive tracking information by email.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="faq-question">
+
+                Do you offer international shipping?
+
+                <i class="fa-solid fa-plus"></i>
+
+            </button>
+
+            <div class="faq-answer">
+
+                <p>
+
+                    Yes, international shipping is available
+                    for selected destinations.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAP ================= -->
+
+<section class="map-section">
+
+    <div class="map-card">
+
+        <i class="fa-solid fa-location-dot"></i>
+
+        <h3>
+            Shopora Store
+        </h3>
+
+        <p>
+            Lahore, Pakistan
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+
+        <div class="footer-about">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                Shopora
+
+            </div>
+
+            <p>
+
+                Your destination for modern fashion,
+                lifestyle and premium products.
+
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Products
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Customer Care
+            </h3>
+
+            <a href="cart.html">
+                Shopping Cart
+            </a>
+
+            <a href="#">
+                Shipping Info
+            </a>
+
+            <a href="#">
+                Return Policy
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Pakistan
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +92 300 1234567
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                hello@shopora.com
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+        <p>
+            © 2026 Shopora. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    /* ================= CONTACT FORM ================= */
+
+    const contactForm =
+        document.getElementById("contactForm");
+
+
+    contactForm.addEventListener(
+        "submit",
+        function(e) {
+
+            e.preventDefault();
+
+
+            const firstName =
+                document.getElementById("firstName").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const message =
+                document.getElementById("message").value.trim();
+
+
+            if (
+                firstName === "" ||
+                email === "" ||
+                message === ""
+            ) {
+
+                alert(
+                    "Please fill in all required fields."
+                );
+
+                return;
+
+            }
+
+
+            alert(
+                "Thank you! Your message has been sent successfully. ❤️"
+            );
+
+
+            contactForm.reset();
+
+        }
+    );
+
+
+    /* ================= FAQ ================= */
+
+    const faqQuestions =
+        document.querySelectorAll(".faq-question");
+
+
+    faqQuestions.forEach(question => {
+
+        question.addEventListener(
+            "click",
+            () => {
+
+                const currentItem =
+                    question.parentElement;
+
+
+                document
+                    .querySelectorAll(".faq-item")
+                    .forEach(item => {
+
+                        if (item !== currentItem) {
+
+                            item.classList.remove(
+                                "active"
+                            );
+
+                        }
+
+                    });
+
+
+                currentItem.classList.toggle(
+                    "active"
+                );
+
+            }
+        );
+
+    });
+
+
+</script>
+
+
+</body>
+
+</html>

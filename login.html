@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopora | Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .auth-page {
+            min-height: calc(100vh - 80px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f5f4f0;
+        }
+
+        .auth-image {
+            min-height: 650px;
+            background:
+                linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.25)),
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80")
+                center/cover;
+            display: flex;
+            align-items: flex-end;
+            padding: 60px;
+            color: white;
+        }
+
+        .auth-image h1 {
+            font-size: 45px;
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .auth-image p {
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 450px;
+        }
+
+        .auth-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        .auth-form {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 45px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.07);
+        }
+
+        .auth-form h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .auth-subtitle {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-field {
+            height: 48px;
+            width: 100%;
+            border: 1px solid #ddd;
+            padding: 0 15px;
+            outline: none;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .input-field:focus {
+            border-color: #171717;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box .input-field {
+            padding-right: 45px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 16px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0 25px;
+            font-size: 11px;
+        }
+
+        .remember {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .form-options a {
+            font-weight: 600;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 50px;
+            background: #171717;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .login-btn:hover {
+            opacity: .8;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 25px 0;
+            color: #999;
+            font-size: 10px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            background: #eee;
+            flex: 1;
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .social-btn {
+            height: 45px;
+            background: white;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .signup-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 11px;
+            color: #777;
+        }
+
+        .signup-text a {
+            color: #171717;
+            font-weight: 700;
+        }
+
+        @media(max-width: 850px) {
+
+            .auth-page {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-image {
+                min-height: 300px;
+                padding: 35px;
+            }
+
+            .auth-image h1 {
+                font-size: 32px;
+            }
+
+        }
+
+        @media(max-width: 500px) {
+
+            .auth-box {
+                padding: 25px 15px;
+            }
+
+            .auth-form {
+                padding: 30px 22px;
+            }
+
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <i class="fa-solid fa-bag-shopping"></i>
+        Shopora
+    </div>
+
+    <nav class="navbar">
+
+        <a href="index.html">Home</a>
+
+        <a href="products.html">Products</a>
+
+        <a href="about.html">About</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+    <div class="header-icons">
+
+        <a href="login.html">
+            <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="cart.html" class="cart-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>0</span>
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="auth-page">
+
+    <section class="auth-image">
+
+        <div>
+
+            <h1>
+                Welcome<br>
+                Back.
+            </h1>
+
+            <p>
+                Sign in to your Shopora account and
+                continue discovering products made
+                for your style.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="auth-box">
+
+        <form class="auth-form" id="loginForm">
+
+            <h2>
+                Sign In
+            </h2>
+
+            <p class="auth-subtitle">
+                Enter your details to access your account.
+            </p>
+
+
+            <div class="input-group">
+
+                <label>
+                    EMAIL ADDRESS
+                </label>
+
+                <input
+                    type="email"
+                    class="input-field"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    PASSWORD
+                </label>
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        class="input-field"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <i
+                        class="fa-regular fa-eye toggle-password"
+                        id="togglePassword">
+                    </i>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-options">
+
+                <label class="remember">
+
+                    <input type="checkbox">
+
+                    Remember me
+
+                </label>
+
+                <a href="#">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-btn">
+
+                Sign In
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <div class="divider">
+                OR CONTINUE WITH
+            </div>
+
+
+            <div class="social-login">
+
+                <button
+                    type="button"
+                    class="social-btn">
+
+                    <i class="fa-brands fa-google"></i>
+                    Google
+
+                </button>
+
+                <button
+                    type="button"
+                    class="social-btn">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+                    Facebook
+
+                </button>
+
+            </div>
+
+
+            <p class="signup-text">
+
+                Don't have an account?
+
+                <a href="signup.html">
+                    Create Account
+                </a>
+
+            </p>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<script>
+
+    // Password Show / Hide
+
+    const togglePassword =
+        document.getElementById("togglePassword");
+
+    const password =
+        document.getElementById("password");
+
+
+    togglePassword.addEventListener("click", () => {
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            togglePassword.classList.remove(
+                "fa-eye"
+            );
+
+            togglePassword.classList.add(
+                "fa-eye-slash"
+            );
+
+        } else {
+
+            password.type = "password";
+
+            togglePassword.classList.remove(
+                "fa-eye-slash"
+            );
+
+            togglePassword.classList.add(
+                "fa-eye"
+            );
+
+        }
+
+    });
+
+
+    // Login
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+
+    loginForm.addEventListener("submit", (e) => {
+
+        e.preventDefault();
+
+        const email =
+            document.getElementById("email").value;
+
+        const pass =
+            document.getElementById("password").value;
+
+
+        if (email && pass) {
+
+            alert(
+                "Login successful! Welcome to Shopora 🎉"
+            );
+
+            window.location.href = "index.html";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopora | Settings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ================= SETTINGS PAGE ================= */
+
+        .settings-page {
+            min-height: calc(100vh - 80px);
+            background: #f5f4f0;
+            padding: 70px 7%;
+        }
+
+        .settings-title {
+            margin-bottom: 35px;
+        }
+
+        .settings-title small {
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .settings-title h1 {
+            font-size: 40px;
+            margin-top: 8px;
+        }
+
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            max-width: 1100px;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .settings-sidebar {
+            background: white;
+            padding: 15px;
+            height: fit-content;
+        }
+
+        .settings-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .settings-nav button {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 14px;
+            text-align: left;
+            cursor: pointer;
+            font-family: Poppins, sans-serif;
+            font-size: 11px;
+            color: #555;
+            transition: .3s;
+        }
+
+        .settings-nav button i {
+            width: 25px;
+        }
+
+        .settings-nav button:hover,
+        .settings-nav button.active {
+            background: #171717;
+            color: white;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .settings-content {
+            background: white;
+            padding: 40px;
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .settings-section h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #888;
+            font-size: 11px;
+            margin-bottom: 30px;
+        }
+
+        /* ================= PROFILE ================= */
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #171717;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .profile-top h3 {
+            font-size: 17px;
+        }
+
+        .profile-top p {
+            color: #888;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .settings-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .setting-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .setting-group label {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .setting-group input,
+        .setting-group select {
+            width: 100%;
+            height: 45px;
+            border: 1px solid #ddd;
+            outline: none;
+            padding: 0 13px;
+            font-family: Poppins, sans-serif;
+            font-size: 11px;
+        }
+
+        .setting-group input:focus,
+        .setting-group select:focus {
+            border-color: #171717;
+        }
+
+        .save-btn {
+            grid-column: 1 / -1;
+            width: 150px;
+            height: 45px;
+            background: #171717;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .save-btn:hover {
+            opacity: .8;
+        }
+
+        /* ================= OPTIONS ================= */
+
+        .option-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .option-info h3 {
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .option-info p {
+            color: #888;
+            font-size: 10px;
+        }
+
+        /* ================= TOGGLE ================= */
+
+        .toggle {
+            position: relative;
+            width: 45px;
+            height: 24px;
+        }
+
+        .toggle input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #ccc;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: .3s;
+        }
+
+        .toggle input:checked + .slider {
+            background: #171717;
+        }
+
+        .toggle input:checked + .slider::before {
+            transform: translateX(21px);
+        }
+
+        /* ================= LOGOUT ================= */
+
+        .logout-box {
+            margin-top: 35px;
+            padding: 25px;
+            border: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logout-box h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .logout-box p {
+            color: #888;
+            font-size: 10px;
+        }
+
+        .logout-btn {
+            min-width: 120px;
+            height: 42px;
+            background: #171717;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            opacity: .8;
+        }
+
+        /* ================= DARK MODE ================= */
+
+        body.dark-mode {
+            background: #111;
+            color: #eee;
+        }
+
+        body.dark-mode .settings-page {
+            background: #111;
+        }
+
+        body.dark-mode .settings-sidebar,
+        body.dark-mode .settings-content {
+            background: #1b1b1b;
+            color: #eee;
+        }
+
+        body.dark-mode .setting-group input,
+        body.dark-mode .setting-group select {
+            background: #222;
+            color: white;
+            border-color: #444;
+        }
+
+        body.dark-mode .option-row,
+        body.dark-mode .profile-top,
+        body.dark-mode .logout-box {
+            border-color: #333;
+        }
+
+        body.dark-mode .option-info p,
+        body.dark-mode .section-description,
+        body.dark-mode .profile-top p,
+        body.dark-mode .logout-box p {
+            color: #aaa;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 850px) {
+
+            .settings-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .settings-page {
+                padding: 45px 5%;
+            }
+
+            .settings-title h1 {
+                font-size: 32px;
+            }
+
+            .settings-content {
+                padding: 25px 20px;
+            }
+
+            .settings-form {
+                grid-template-columns: 1fr;
+            }
+
+            .setting-group.full {
+                grid-column: auto;
+            }
+
+            .save-btn {
+                grid-column: auto;
+                width: 100%;
+            }
+
+            .logout-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .logout-btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-bag-shopping"></i>
+
+        Shopora
+
+    </div>
+
+
+    <nav class="navbar">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="products.html">
+            Products
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="login.html">
+            <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="cart.html">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ================= SETTINGS ================= -->
+
+<main class="settings-page">
+
+
+    <div class="settings-title">
+
+        <small>
+            ACCOUNT CENTER
+        </small>
+
+        <h1>
+            Settings
+        </h1>
+
+    </div>
+
+
+    <div class="settings-layout">
+
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="settings-sidebar">
+
+            <div class="settings-nav">
+
+                <button
+                    class="settings-tab active"
+                    data-tab="profile">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    Profile
+
+                </button>
+
+
+                <button
+                    class="settings-tab"
+                    data-tab="preferences">
+
+                    <i class="fa-solid fa-sliders"></i>
+
+                    Preferences
+
+                </button>
+
+
+                <button
+                    class="settings-tab"
+                    data-tab="notifications">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    Notifications
+
+                </button>
+
+
+                <button
+                    class="settings-tab"
+                    data-tab="privacy">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Privacy
+
+                </button>
+
+
+                <button
+                    class="settings-tab"
+                    data-tab="security">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Security
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="settings-content">
+
+
+            <!-- PROFILE -->
+
+            <div
+                class="settings-section active"
+                id="profile">
+
+                <h2>
+                    Profile Settings
+                </h2>
+
+                <p class="section-description">
+                    Update your personal information.
+                </p>
+
+
+                <div class="profile-top">
+
+                    <div class="profile-avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Shopora User
+                        </h3>
+
+                        <p>
+                            Customer Account
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    class="settings-form"
+                    id="profileForm">
+
+
+                    <div class="setting-group">
+
+                        <label>
+                            FIRST NAME
+                        </label>
+
+                        <input
+                            type="text"
+                            value="Eman"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="setting-group">
+
+                        <label>
+                            LAST NAME
+                        </label>
+
+                        <input
+                            type="text"
+                            value="Fatima"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="setting-group full">
+
+                        <label>
+                            EMAIL
+                        </label>
+
+                        <input
+                            type="email"
+                            value="hello@example.com"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="setting-group full">
+
+                        <label>
+                            PHONE
+                        </label>
+
+                        <input
+                            type="tel"
+                            placeholder="+92 300 1234567"
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="save-btn">
+
+                        Save Changes
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- PREFERENCES -->
+
+            <div
+                class="settings-section"
+                id="preferences">
+
+                <h2>
+                    Preferences
+                </h2>
+
+                <p class="section-description">
+                    Customize your Shopora experience.
+                </p>
+
+
+                <div class="option-row">
+
+                    <div class="option-info">
+
+                        <h3>
+                            Dark Mode
+                        </h3>
+
+                        <p>
+                            Use a darker appearance.
+                        </p>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="darkModeToggle">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="option-row">
+
+                    <div class="option-info">
+
+                        <h3>
+                            Language
+                        </h3>
+
+                        <p>
+                            Select your preferred language.
+                        </p>
+
+                    </div>
+
+
+                    <select
+                        style="width:130px;height:38px;border:1px solid #ddd;padding:0 8px;">
+
+                        <option>
+                            English
+                        </option>
+
+                        <option>
+                            Urdu
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <div
+                class="settings-section"
+                id="notifications">
+
+                <h2>
+                    Notifications
+                </h2>
+
+                <p class="section-description">
+                    Choose which notifications you receive.
+                </p>
+
+
+                <div class="option-row">
+
+                    <div class="option-info">
+
+                        <h3>
+                            Order Updates
+                        </h3>
+
+                        <p>
+                            Get updates about your orders.
+                        </p>
+
+                    </div>
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="option-row">
+
+                    <div class="option-info">
+
+                        <h3>
+                            New Products
+                        </h3>
+
+                        <p>
+                            Receive new product announcements.
+                        </p>
+
+                    </div>
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="option-row">
+
+                    <div class="option-info">
+
+                        <h3>
+                            Special Offers
+                        </h3>
+
+                        <p>
+                            Get exclusive discounts and offers.
+                        </p>
+
+                    </div>
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIVACY -->
+
+            <div
+                class="settings-section"
+                id="privacy">
+
+                <h2>
+                    Privacy
+                </h2>
+
+                <p class="section-description">
+                    Manage your privacy preferences.
+                </p>
+
+
+                <div class="option-row">
+
+                    <div class="option-info">
+
+                        <h3>
+                            Personalized Recommendations
+                        </h3>
+
+                        <p>
+                            Use your activity to recommend products.
+                        </p>
+
+                    </div>
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="option-row">
+
+                    <div class="option-info">
+
+                        <h3>
+                            Save Shopping History
+                        </h3>
+
+                        <p>
+                            Keep your shopping history available.
+                        </p>
+
+                    </div>
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- SECURITY -->
+
+            <div
+                class="settings-section"
+                id="security">
+
+                <h2>
+                    Security
+                </h2>
+
+                <p class="section-description">
+                    Manage your account security.
+                </p>
+
+
+                <div class="option-row">
+
+                    <div class="option-info">
+
+                        <h3>
+                            Two-Factor Authentication
+                        </h3>
+
+                        <p>
+                            Add an extra layer of account protection.
+                        </p>
+
+                    </div>
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="option-row">
+
+                    <div class="option-info">
+
+                        <h3>
+                            Login Alerts
+                        </h3>
+
+                        <p>
+                            Get notified when your account is accessed.
+                        </p>
+
+                    </div>
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="logout-box">
+
+                    <div>
+
+                        <h3>
+                            Logout From Account
+                        </h3>
+
+                        <p>
+                            Sign out of your Shopora account.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="logout-btn"
+                        id="logoutBtn">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+    /* ================= TABS ================= */
+
+    const tabs =
+        document.querySelectorAll(".settings-tab");
+
+    const sections =
+        document.querySelectorAll(".settings-section");
+
+
+    tabs.forEach(tab => {
+
+        tab.addEventListener("click", () => {
+
+            const target =
+                tab.getAttribute("data-tab");
+
+
+            tabs.forEach(item => {
+
+                item.classList.remove("active");
+
+            });
+
+
+            sections.forEach(section => {
+
+                section.classList.remove("active");
+
+            });
+
+
+            tab.classList.add("active");
+
+            document
+                .getElementById(target)
+                .classList.add("active");
+
+        });
+
+    });
+
+
+    /* ================= DARK MODE ================= */
+
+    const darkModeToggle =
+        document.getElementById("darkModeToggle");
+
+
+    if (
+        localStorage.getItem("shoporaDarkMode")
+        === "enabled"
+    ) {
+
+        document.body.classList.add(
+            "dark-mode"
+        );
+
+        darkModeToggle.checked = true;
+
+    }
+
+
+    darkModeToggle.addEventListener(
+        "change",
+        () => {
+
+            if (darkModeToggle.checked) {
+
+                document.body.classList.add(
+                    "dark-mode"
+                );
+
+                localStorage.setItem(
+                    "shoporaDarkMode",
+                    "enabled"
+                );
+
+            } else {
+
+                document.body.classList.remove(
+                    "dark-mode"
+                );
+
+                localStorage.setItem(
+                    "shoporaDarkMode",
+                    "disabled"
+                );
+
+            }
+
+        }
+    );
+
+
+    /* ================= PROFILE ================= */
+
+    const profileForm =
+        document.getElementById("profileForm");
+
+
+    profileForm.addEventListener(
+        "submit",
+        function(e) {
+
+            e.preventDefault();
+
+            alert(
+                "Profile updated successfully! ✓"
+            );
+
+        }
+    );
+
+
+    /* ================= LOGOUT ================= */
+
+    const logoutBtn =
+        document.getElementById("logoutBtn");
+
+
+    logoutBtn.addEventListener(
+        "click",
+        function() {
+
+            const confirmLogout =
+                confirm(
+                    "Are you sure you want to logout?"
+                );
+
+
+            if (confirmLogout) {
+
+                localStorage.removeItem(
+                    "shoporaUser"
+                );
+
+                alert(
+                    "You have been logged out successfully."
+                );
+
+                window.location.href =
+                    "login.html";
+
+            }
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+</html>
